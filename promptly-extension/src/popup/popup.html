@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Promptly</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <main id="app" class="app-shell">
+      <div id="offline-banner" class="offline-banner is-hidden" role="status" aria-live="polite">
+        <span>You're offline. Prompt optimization requires connection.</span>
+        <button id="offline-retry-button" type="button" class="ghost-button">Retry</button>
+      </div>
+
+      <section id="error-banner" class="error-banner is-hidden" role="alert"></section>
+
+      <section id="login-view" class="view is-hidden" aria-label="Login">
+        <h1 class="title">Promptly</h1>
+        <p class="subtitle">Log in to optimize prompts with your Promptly account.</p>
+        <button id="login-button" type="button" class="primary-button full-width">Continue with Google</button>
+      </section>
+
+      <section id="prompt-view" class="view is-hidden" aria-label="Prompt input">
+        <div class="header-row">
+          <h2 class="section-title">New Prompt</h2>
+          <button id="logout-button" type="button" class="ghost-button">Logout</button>
+        </div>
+
+        <label class="label" for="prompt-input">Prompt</label>
+        <textarea
+          id="prompt-input"
+          class="input-area"
+          rows="5"
+          placeholder="Describe what you want to generate..."
+        ></textarea>
+
+        <label class="label" for="intent-select">Domain</label>
+        <select id="intent-select" class="input-select">
+          <option value="AUTO">Auto (default)</option>
+          <option value="GENERIC">Generic</option>
+          <option value="IMAGE">Image</option>
+          <option value="VIDEO">Video</option>
+        </select>
+
+        <button id="submit-prompt-button" type="button" class="primary-button full-width">Submit Prompt</button>
+      </section>
+
+      <section id="questionnaire-view" class="view is-hidden" aria-label="Questionnaire">
+        <div class="header-row">
+          <h2 class="section-title">Questionnaire</h2>
+          <span id="question-progress-label" class="muted-text">Question 1 of 1</span>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div id="question-progress-bar" class="progress-bar"></div>
+        </div>
+
+        <h3 id="question-title" class="question-title"></h3>
+        <div id="question-options" class="option-list"></div>
+
+        <label id="question-text-label" class="label" for="question-text-input">Your answer</label>
+        <textarea id="question-text-input" class="input-area" rows="4" placeholder="Type your answer..."></textarea>
+
+        <div class="actions-row">
+          <button id="previous-question-button" type="button" class="secondary-button">Previous</button>
+          <button id="next-question-button" type="button" class="secondary-button">Next</button>
+          <button id="submit-answers-button" type="button" class="primary-button">Submit Answers</button>
+        </div>
+      </section>
+
+      <section id="result-view" class="view is-hidden" aria-label="Optimized result">
+        <div class="header-row">
+          <h2 id="result-title" class="section-title">Optimized Prompt v1</h2>
+          <span id="prompt-version-chip" class="version-chip">v1</span>
+        </div>
+
+        <textarea id="optimized-prompt-input" class="input-area result-area" rows="9"></textarea>
+
+        <div class="actions-row">
+          <button id="copy-result-button" type="button" class="secondary-button">Copy</button>
+          <button id="refine-once-button" type="button" class="primary-button">Refine Once</button>
+        </div>
+      </section>
+
+      <section id="rating-view" class="view is-hidden" aria-label="Rating">
+        <h3 class="section-title">Rate this result</h3>
+        <div id="rating-stars" class="stars" role="radiogroup" aria-label="Rating">
+          <button type="button" class="star-button" data-rating="1" aria-label="1 star">★</button>
+          <button type="button" class="star-button" data-rating="2" aria-label="2 stars">★</button>
+          <button type="button" class="star-button" data-rating="3" aria-label="3 stars">★</button>
+          <button type="button" class="star-button" data-rating="4" aria-label="4 stars">★</button>
+          <button type="button" class="star-button" data-rating="5" aria-label="5 stars">★</button>
+        </div>
+
+        <label class="label" for="feedback-input">Feedback (optional)</label>
+        <textarea id="feedback-input" class="input-area" rows="3" placeholder="Tell us what worked or what to improve..."></textarea>
+
+        <button id="submit-rating-button" type="button" class="primary-button full-width">Submit Rating</button>
+        <p id="rating-success-message" class="success-text is-hidden">Thanks for your feedback.</p>
+      </section>
+    </main>
+
+    <script type="module" src="./popup.js"></script>
+  </body>
+</html>

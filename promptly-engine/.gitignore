@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+tests/
+!tests/
+tests/*
+!tests/test_prompt_output_sanitizer.py
+.DS_Store
+debug*
+rebuild*

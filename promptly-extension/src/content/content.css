@@ -1,0 +1,406 @@
+#promptly-floating-root {
+  position: fixed;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+
+#promptly-action-rail {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  pointer-events: auto;
+}
+
+#promptly-floating-button {
+  position: relative;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  border: 1px solid rgba(168, 85, 247, 0.55);
+  background: linear-gradient(135deg, #a855f7 0%, #7e22ce 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(126, 34, 206, 0.38);
+  pointer-events: auto;
+  transition: opacity 0.14s ease, box-shadow 0.14s ease;
+}
+
+#promptly-floating-button:hover:enabled {
+  box-shadow: 0 12px 20px rgba(126, 34, 206, 0.42);
+}
+
+#promptly-floating-button:disabled {
+  opacity: 0.75;
+  cursor: default;
+}
+
+#promptly-floating-button.promptly-working .promptly-glyph {
+  animation: promptlyPulse 0.9s ease-in-out infinite;
+}
+
+#promptly-library-button {
+  position: absolute;
+  top: 1px;
+  right: calc(100% + 8px);
+  z-index: 1;
+  min-height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(63, 63, 70, 0.95);
+  background: rgba(9, 9, 11, 0.96);
+  color: #e4e4e7;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.26);
+  opacity: 0;
+  transform: translateX(4px);
+  pointer-events: none;
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+
+#promptly-floating-root.promptly-library-visible #promptly-library-button,
+#promptly-library-button:focus-visible {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+#promptly-floating-root.promptly-panel-open #promptly-library-button {
+  opacity: 0;
+  transform: translateX(4px);
+  pointer-events: none;
+}
+
+#promptly-library-button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.promptly-library-label {
+  font: 600 12px/1 Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.promptly-library-icon {
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#promptly-floating-toast {
+  max-width: 300px;
+  border-radius: 10px;
+  background: rgba(24, 24, 27, 0.96);
+  color: #e4e4e7;
+  border: 1px solid rgba(63, 63, 70, 0.9);
+  padding: 8px 10px;
+  font: 500 12px/1.3 Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  pointer-events: none;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+}
+
+#promptly-floating-toast.promptly-error {
+  background: rgba(69, 10, 10, 0.94);
+  border-color: rgba(153, 27, 27, 0.95);
+  color: #fecaca;
+}
+
+#promptly-suggestion-panel {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  width: min(420px, calc(100vw - 24px));
+  border-radius: 12px;
+  border: 1px solid rgba(63, 63, 70, 0.95);
+  background: rgba(9, 9, 11, 0.97);
+  color: #e4e4e7;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: auto;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.42);
+}
+
+.promptly-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: move;
+  user-select: none;
+}
+
+.promptly-site-chip {
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  background: rgba(168, 85, 247, 0.16);
+  color: #e9d5ff;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font: 600 11px/1.3 Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.promptly-panel-title {
+  font: 600 12px/1.3 Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #d4d4d8;
+}
+
+.promptly-x {
+  margin-left: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid rgba(63, 63, 70, 0.95);
+  background: transparent;
+  color: #a1a1aa;
+  cursor: pointer;
+}
+
+.promptly-logout {
+  margin-left: auto;
+  min-height: 24px;
+  border-radius: 6px;
+  border: 1px solid rgba(63, 63, 70, 0.95);
+  background: rgba(24, 24, 27, 0.8);
+  color: #d4d4d8;
+  padding: 0 8px;
+  font: 600 11px/1 Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  cursor: pointer;
+}
+
+.promptly-panel-text {
+  width: 100%;
+  min-height: 140px;
+  border-radius: 10px;
+  border: 1px solid rgba(63, 63, 70, 0.95);
+  background: rgba(24, 24, 27, 0.8);
+  color: #e4e4e7;
+  padding: 10px;
+  resize: vertical;
+  font: 500 12px/1.45 Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.promptly-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.promptly-auth-label {
+  color: #d4d4d8;
+  font: 600 11px/1.3 Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.promptly-auth-input {
+  width: 100%;
+  min-height: 34px;
+  border-radius: 8px;
+  border: 1px solid rgba(63, 63, 70, 0.95);
+  background: rgba(24, 24, 27, 0.8);
+  color: #e4e4e7;
+  padding: 0 10px;
+  font: 500 12px/1 Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.promptly-auth-input:focus-visible {
+  outline: 2px solid rgba(168, 85, 247, 0.9);
+  outline-offset: 1px;
+}
+
+.promptly-auth-error {
+  margin: 0;
+  color: #fca5a5;
+  font: 500 11px/1.45 Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.promptly-auth-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.promptly-answer-text {
+  min-height: 90px;
+}
+
+.promptly-status-text {
+  margin: 0;
+  color: #d4d4d8;
+  font: 500 12px/1.45 Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.promptly-error-text {
+  color: #fca5a5;
+}
+
+.promptly-progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #a1a1aa;
+  font: 500 11px/1.3 Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.promptly-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(63, 63, 70, 0.95);
+  overflow: hidden;
+}
+
+.promptly-progress-fill {
+  height: 100%;
+  background: #a855f7;
+  transition: width 0.18s ease;
+}
+
+.promptly-question-text {
+  margin: 0;
+  color: #e4e4e7;
+  font: 600 13px/1.4 Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.promptly-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.promptly-option {
+  border-radius: 999px;
+  border: 1px solid rgba(63, 63, 70, 0.95);
+  background: rgba(24, 24, 27, 0.8);
+  color: #e4e4e7;
+  font: 500 12px/1.2 Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+
+.promptly-option.is-selected {
+  border-color: rgba(168, 85, 247, 0.85);
+  background: rgba(168, 85, 247, 0.2);
+}
+
+.promptly-panel-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.promptly-library-list {
+  max-height: min(320px, 48vh);
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.promptly-library-item {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid rgba(63, 63, 70, 0.95);
+  background: rgba(24, 24, 27, 0.72);
+  color: #e4e4e7;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.promptly-library-item:hover {
+  border-color: rgba(168, 85, 247, 0.75);
+  background: rgba(76, 29, 149, 0.22);
+}
+
+.promptly-library-item-title {
+  font: 600 12px/1.3 Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #f4f4f5;
+  text-align: left;
+}
+
+.promptly-library-item-meta {
+  font: 500 11px/1.2 Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #a1a1aa;
+  text-align: left;
+}
+
+.promptly-library-preview {
+  min-height: 180px;
+}
+
+.promptly-primary,
+.promptly-secondary,
+.promptly-ghost {
+  min-height: 30px;
+  border-radius: 8px;
+  padding: 0 10px;
+  font: 600 12px/1 Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  cursor: pointer;
+}
+
+.promptly-primary:disabled,
+.promptly-secondary:disabled,
+.promptly-ghost:disabled,
+.promptly-logout:disabled,
+.promptly-x:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.promptly-primary {
+  background: #a855f7;
+  color: #ffffff;
+  border: 1px solid rgba(168, 85, 247, 0.8);
+}
+
+.promptly-secondary {
+  background: #e4e4e7;
+  color: #18181b;
+  border: 1px solid #e4e4e7;
+}
+
+.promptly-ghost {
+  background: transparent;
+  color: #d4d4d8;
+  border: 1px solid rgba(63, 63, 70, 0.95);
+}
+
+.promptly-glyph {
+  font: 700 14px/1 Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.promptly-hidden {
+  display: none !important;
+}
+
+@keyframes promptlyPulse {
+  0% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+}

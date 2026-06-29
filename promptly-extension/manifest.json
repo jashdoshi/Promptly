@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "Promptly Extension v2",
+  "description": "Promptly in-page refinement assistant for major LLM sites.",
+  "version": "2.0.0",
+  "action": {
+    "default_title": "Promptly"
+  },
+  "background": {
+    "service_worker": "src/background/background.js"
+  },
+  "permissions": ["identity", "storage"],
+  "host_permissions": [
+    "https://promptly-backend-464349769376.asia-south1.run.app/*",
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://claude.ai/*",
+    "https://gemini.google.com/*",
+    "https://grok.com/*",
+    "https://x.com/i/grok*",
+    "https://x.ai/*",
+    "https://perplexity.ai/*",
+    "https://www.perplexity.ai/*",
+    "https://deepseek.com/*",
+    "https://*.deepseek.com/*",
+    "https://*.anthropic.com/*",
+    "https://*.x.ai/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://gemini.google.com/*",
+        "https://perplexity.ai/*",
+        "https://www.perplexity.ai/*",
+        "https://*.perplexity.ai/*",
+        "https://deepseek.com/*",
+        "https://*.deepseek.com/*",
+        "https://claude.ai/*",
+        "https://*.anthropic.com/*",
+        "https://grok.com/*",
+        "https://x.com/i/grok*",
+        "https://x.ai/*",
+        "https://*.x.ai/*"
+      ],
+      "js": ["src/content/content.js"],
+      "css": ["src/content/content.css"],
+      "all_frames": true,
+      "match_about_blank": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  }
+}
